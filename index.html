@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chia Đôi Màn Hình Xe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: landing page cho tài xế Việt, rõ ràng, tự tin, không phô trương
+   IDEA biển chỉ đường cao tốc: nền xanh biển báo, chữ trắng đậm, mũi tên, vạch kẻ đường
+   PICTURE màn hình 10.5 inch trên taplo, chia đôi bản đồ | video, kéo được tỉ lệ
+   COLOUR xanh biển báo #0b4ea2, trắng, cam phản quang #ff6b1a, xám nhựa đường
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro 400
+   LAYOUT laptop: tiêu đề trên, màn hình xe rộng ngay dưới; điện thoại: tiêu đề, hình, nút */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#4a525c,#a9b2bd);--line:light-dark(#dfe3e8,#2a313b);--card:light-dark(#f4f6f9,#161c25);--sign:#0b4ea2;--sign2:light-dark(#0b4ea2,#0a3f85);--orange:#ff6b1a;--road:#2b2f36}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:700 16px/1 inherit;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn.pri{background:var(--orange);color:#1a0d04}
+.btn.pri:hover{background:#ff8540}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sign);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:#fff}
+.logo svg{flex:none}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;opacity:.9;padding:8px 0}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.5);border-radius:8px;overflow:hidden}
+.lang button{min-height:38px;min-width:44px;border:0;background:transparent;color:#fff;font:700 14px inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b4ea2}
+/* hero */
+.hero{background:var(--sign);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,62px);font-weight:800}
+.hero .lead{font-size:18px;max-width:34em;color:#dbe7f7}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:14px;margin-bottom:18px}
+.stage{margin-top:clamp(28px,4vw,48px);position:relative}
+.dash{position:relative;background:linear-gradient(#1b2028,#0f1217);border-radius:28px 28px 0 0;padding:clamp(14px,2.4vw,28px) clamp(14px,3vw,40px) 0;box-shadow:0 -1px 0 rgba(255,255,255,.12) inset}
+.screen{position:relative;aspect-ratio:2.2/1;min-height:220px;background:#000;border-radius:14px 14px 0 0;border:clamp(6px,1vw,12px) solid #050608;border-bottom:0;overflow:hidden;display:flex}
+.pane{position:relative;height:100%;overflow:hidden;transition:flex-basis .35s ease}
+.pane svg{position:absolute;inset:0;width:100%;height:100%}
+.divider{flex:none;width:12px;background:#0a0c10;position:relative;cursor:ew-resize;touch-action:none}
+.divider::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:46px;border-radius:4px;background:#c9d1db;transform:translate(-50%,-50%)}
+.chip{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px;font-weight:500}
+.ratio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0 18px;color:#cfd8e3;font-size:15px}
+.seg{display:inline-flex;background:#20262f;border-radius:10px;padding:4px;gap:4px}
+.seg button{min-height:40px;min-width:64px;border:0;border-radius:7px;background:transparent;color:#e6ebf1;font:700 15px inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed=true]{background:var(--orange);color:#1a0d04}
+.lane{height:14px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 82px) center/100% 4px no-repeat,var(--road)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px;counter-reset:s}
+.step{border-top:4px solid var(--sign);padding-top:18px}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sign);color:#fff;font-size:18px;margin-bottom:12px}
+.step p{color:var(--mute);margin-top:8px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.intro p{color:var(--mute);font-size:17px}
+/* features */
+.feat{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card svg{width:44px;height:44px;margin-bottom:14px}
+.card p{color:var(--mute);margin-top:8px}
+.soon{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);margin-left:6px}
+/* devices */
+.dev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start}
+.dev ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dev li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dev li span{color:var(--mute);font-size:15px}
+.dev li em{font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;align-self:start;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--sign) 14%,transparent);color:light-dark(#0b4ea2,#8fb8f0)}
+.wait{background:color-mix(in srgb,var(--orange) 16%,transparent);color:light-dark(#a8420a,#ffb486)}
+.dev .req{color:var(--mute);margin-top:14px}
+.dev .req li{display:block;border:0;padding:4px 0 4px 22px;position:relative}
+.dev .req li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border-radius:2px;background:var(--orange)}
+/* pricing */
+.price{background:var(--sign2);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px;max-width:900px}
+.plan{border-radius:16px;padding:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);display:flex;flex-direction:column;gap:14px}
+.plan.pro{background:#fff;color:#111418;border-color:#fff}
+.amt{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.amt small{font-size:16px;font-weight:500;opacity:.75;margin-left:6px}
+.plan ul{margin:0;padding-left:20px}
+.plan li{margin:4px 0}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.price .note{margin-top:18px;color:#cfe0f5;font-size:14px}
+/* safety */
+.safe{display:flex;gap:20px;align-items:flex-start;background:light-dark(#fff4ec,#2a1a10);border:1px solid light-dark(#ffd2b5,#5a3218);border-radius:14px;padding:22px 24px;max-width:900px}
+.safe svg{flex:none;width:52px;height:52px}
+.safe p{margin-top:6px;color:var(--mute)}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--sign);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 16px}
+/* signup */
+.sign{background:var(--card)}
+.sign .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.sign p.sub{color:var(--mute);margin-top:12px;font-size:17px}
+form{display:grid;gap:12px}
+label{font-weight:500;font-size:15px}
+input,select{width:100%;min-height:48px;font:16px inherit;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.msg{font-size:15px;min-height:24px}
+.msg.good{color:light-dark(#0b4ea2,#8fb8f0)}
+.msg.bad{color:light-dark(#b42318,#ff9b8f)}
+.demo{font-size:13px;color:var(--mute)}
+footer{background:#0a0d12;color:#c3cbd5;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+@media(max-width:900px){.hero .top,.intro,.dev,.faq,.sign .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){nav .btn{display:none}.steps,.grid,.plans,.row{grid-template-columns:minmax(0,1fr)}.screen{aspect-ratio:1.5/1;min-height:200px}.chip{font-size:12px;left:8px;top:8px}.safe{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pane{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Menu">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="5" width="32" height="22" rx="4" fill="#fff"/><rect x="4" y="8" width="14" height="16" rx="2" fill="#0b4ea2"/><rect x="20" y="8" width="10" height="16" rx="2" fill="#ff6b1a"/><rect x="13" y="27" width="8" height="4" fill="#fff"/></svg>
+      <span data-en="Car Split Screen">Chia Đôi Màn Hình Xe</span>
+    </a>
+    <div class="links">
+      <a href="#cach-dung" data-en="How it works">Cách dùng</a>
+      <a href="#tinh-nang" data-en="Features">Tính năng</a>
+      <a href="#thiet-bi" data-en="Devices">Thiết bị</a>
+      <a href="#gia" data-en="Free beta">Miễn phí</a>
+      <a href="#hoi-dap" data-en="FAQ">Hỏi đáp</a>
+    </div>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-l="vi" aria-pressed="true">VI</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn pri" href="#dang-ky" data-en="Get early access">Đăng ký dùng thử</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="tag" data-en="In testing · for Android car boxes and Android car screens">Đang thử nghiệm · cho Android box và màn hình Android ô tô</span>
+        <h1 data-en="Map on one side, video on the other. One tap.">Bản đồ một bên, video một bên. Một chạm là xong.</h1>
+      </div>
+      <div>
+        <p class="lead" data-en="Car Split Screen remembers the apps you use together, like Google Maps and YouTube, and opens both side by side with a single tap. Start the car and the screen is already split, no setting it up again.">Chia Đôi Màn Hình Xe nhớ cặp app bạn hay dùng, như Google Maps với YouTube, và mở cả hai cạnh nhau chỉ bằng một chạm. Nổ máy là màn hình tự chia sẵn, không phải chọn lại từ đầu.</p>
+        <div class="cta">
+          <a class="btn pri" href="#dang-ky" data-en="Get the beta">Nhận bản dùng thử</a>
+          <a class="btn ghost" href="#cach-dung" data-en="See how it works">Xem cách dùng</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="dash">
+        <div class="screen" id="screen" role="img" aria-label="Màn hình xe chia đôi: bản đồ bên trái, video bên phải" data-en-aria-label="Car screen split in two: map on the left, video on the right">
+          <div class="pane" id="pl">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="400" fill="#e9efe6"/>
+              <g fill="#d3e4c9"><rect x="20" y="30" width="150" height="110" rx="6"/><rect x="380" y="250" width="190" height="120" rx="6"/><rect x="200" y="300" width="120" height="80" rx="6"/></g>
+              <g fill="#bcd7f0"><path d="M0 200 C120 180 180 240 300 230 S480 170 600 190 L600 225 C480 205 420 265 300 265 S120 215 0 235Z"/></g>
+              <g stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 90 H610"/><path d="M90 -10 V410"/><path d="M460 -10 V410"/><path d="M-10 330 H610"/><path d="M230 -10 L330 410"/></g>
+              <g stroke="#f5d27a" stroke-width="20" fill="none" stroke-linecap="round"><path d="M-10 160 C150 150 250 120 610 140"/></g>
+              <path d="M300 380 L300 250 L270 145 L460 140 L460 40" stroke="#1a73e8" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="460" cy="40" r="14" fill="#e8251a"/><circle cx="460" cy="40" r="5" fill="#fff"/>
+              <g transform="translate(300 330)"><circle r="20" fill="#1a73e8" opacity=".25"/><path d="M0 -13 L10 10 L0 5 L-10 10Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+              <rect x="16" y="300" width="200" height="84" rx="12" fill="#0f5c2e"/>
+              <path d="M44 352 V328 h22 l-8 -8 M66 328 l-8 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="90" y="336" fill="#fff" font-size="26" font-weight="700" font-family="Be Vietnam Pro,sans-serif">350 m</text>
+              <text x="90" y="366" fill="#cfe9d8" font-size="16" font-family="Be Vietnam Pro,sans-serif" data-en="Turn right">Rẽ phải</text>
+            </svg>
+            <span class="chip" data-en="Map">Bản đồ</span>
+          </div>
+          <div class="divider" id="div" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Kéo để đổi tỉ lệ" data-en-aria-label="Drag to change the split"></div>
+          <div class="pane" id="pr">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd59e"/></linearGradient></defs>
+              <rect width="600" height="400" fill="url(#sky)"/>
+              <circle cx="420" cy="170" r="56" fill="#fff3d6"/>
+              <path d="M0 260 L120 180 L220 240 L330 150 L460 250 L600 190 V400 H0Z" fill="#c4643a"/>
+              <path d="M0 300 L150 240 L300 290 L450 230 L600 280 V400 H0Z" fill="#7d3a2a"/>
+              <path d="M0 340 Q300 310 600 345 V400 H0Z" fill="#3c1d1a"/>
+              <circle cx="300" cy="200" r="42" fill="rgba(0,0,0,.45)"/><path d="M288 180 L318 200 L288 220Z" fill="#fff"/>
+              <rect x="20" y="370" width="560" height="5" rx="2.5" fill="rgba(255,255,255,.35)"/><rect x="20" y="370" width="210" height="5" rx="2.5" fill="#e8251a"/><circle cx="230" cy="372.5" r="7" fill="#e8251a"/>
+            </svg>
+            <span class="chip">Video</span>
+          </div>
+        </div>
+        <div class="ratio">
+          <span data-en="Split ratio:">Tỉ lệ chia màn hình:</span>
+          <div class="seg" id="seg">
+            <button type="button" data-r="50" aria-pressed="true">50 : 50</button>
+            <button type="button" data-r="60" aria-pressed="false">60 : 40</button>
+            <button type="button" data-r="70" aria-pressed="false">70 : 30</button>
+          </div>
+          <span data-en="or drag the middle bar">hoặc kéo thanh giữa</span>
+        </div>
+      </div>
+      <div class="lane"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="cach-dung">
+  <div class="wrap">
+    <div class="intro">
+      <h2 data-en="Set it once, use it every day">Chọn một lần, dùng mỗi ngày</h2>
+      <p data-en="Many car boxes can already split the screen, but you have to pick the apps again every time you start the car. Car Split Screen does that for you.">Màn hình chia đôi có sẵn trên nhiều box nhưng phải chọn lại app mỗi lần nổ máy. Chia Đôi Màn Hình Xe làm việc đó thay bạn.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-en="Make an app pair">Tạo cặp app</h3><p data-en="Choose a left app and a right app, for example Google Maps and YouTube. Save them as a pair with its own name.">Chọn app bên trái và bên phải, ví dụ Vietmap Live và YouTube. Lưu thành một cặp có tên riêng.</p></div>
+      <div class="step"><b>2</b><h3 data-en="Tap to open">Chạm để mở</h3><p data-en="Tap the pair, or its shortcut on the home screen, and both apps open side by side.">Chạm vào cặp app hoặc lối tắt ngoài màn hình chính, hai app mở cạnh nhau ngay.</p></div>
+      <div class="step"><b>3</b><h3 data-en="Ready when you start">Nổ máy là có</h3><p data-en="Turn on auto-open and next time the car starts, your usual pair appears without a single tap.">Bật tự mở, lần sau khởi động xe, cặp app quen thuộc hiện lên mà không cần chạm gì.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat" id="tinh-nang">
+  <div class="wrap">
+    <h2 data-en="Made for the screen in your car">Làm cho màn hình trong xe</h2>
+    <div class="grid">
+      <div class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="9" width="38" height="26" rx="4" fill="#0b4ea2"/><rect x="7" y="13" width="14" height="18" rx="2" fill="#fff"/><rect x="23" y="13" width="14" height="18" rx="2" fill="#ff6b1a"/></svg><h3 data-en="Save several pairs">Lưu nhiều cặp app</h3><p data-en="One pair for the city, another for long trips.">Đi phố một cặp, đi xa một cặp.</p></div>
+      <div class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#0b4ea2"/><path d="M18 12 l12 10 -12 10z" fill="#fff"/></svg><h3 data-en="One tap to open">Mở bằng một chạm</h3><p data-en="No more tapping the split icon and digging through the list of running apps.">Không phải bấm biểu tượng chia màn hình rồi lục danh sách app đang chạy.</p></div>
+      <div class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#ff6b1a"/><path d="M22 10 v12 M15 15 a10 10 0 1 0 14 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3 data-en="Opens when the car starts">Tự mở khi nổ máy</h3><p data-en="Once the box boots, your chosen pair opens by itself, so your eyes stay on the road.">Box khởi động xong, cặp app bạn chọn tự bật, mắt vẫn nhìn đường.</p></div>
+      <div class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="9" width="38" height="26" rx="4" fill="#0b4ea2"/><rect x="7" y="13" width="20" height="18" rx="2" fill="#fff"/><rect x="29" y="13" width="8" height="18" rx="2" fill="#ff6b1a"/></svg><h3 data-en="Change the ratio">Đổi tỉ lệ</h3><p data-en="50:50, 60:40 or 70:30, for a bigger map when you need it.">50:50, 60:40 hoặc 70:30, để bản đồ rộng hơn khi cần.</p></div>
+      <div class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="3" fill="#0b4ea2"/><rect x="24" y="6" width="14" height="14" rx="3" fill="#0b4ea2"/><rect x="6" y="24" width="14" height="14" rx="3" fill="#0b4ea2"/><rect x="24" y="24" width="14" height="14" rx="3" fill="#ff6b1a"/></svg><h3 data-en="Home screen shortcuts">Lối tắt màn hình chính</h3><p data-en="Put each pair on the home screen as its own icon, next to your other apps.">Đặt cặp app thành biểu tượng riêng, cạnh các app khác của box.</p></div>
+      <div class="card"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4" fill="#0b4ea2"/><path d="M12 28 l5 -12 5 12 M14 24 h6 M26 28 v-12 h5 a3 3 0 0 1 0 6 h-5 h6 a3 3 0 0 1 0 6 h-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg><h3 data-en="Big text, big buttons">Chữ to, nút to</h3><p data-en="Designed for 9 to 12 inch landscape screens, easy to tap while parked or stopped at a light.">Giao diện cho màn hình ngang 9 đến 12 inch, bấm được khi đang đỗ xe chờ đèn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thiet-bi">
+  <div class="wrap dev">
+    <div>
+      <h2 data-en="Supported devices">Thiết bị dùng được</h2>
+      <p class="demo" style="margin-top:14px;font-size:16px" data-en="The app needs a device with Android's split-screen mode. We are testing one model at a time and will keep this list updated.">App cần máy có chế độ chia đôi màn hình của Android. Chúng tôi đang thử trên từng dòng máy và sẽ cập nhật danh sách này.</p>
+      <ul class="req">
+        <li data-en="Android with split-screen mode (tested on Android 13)">Android có chế độ chia đôi màn hình (đã thử trên Android 13)</li>
+        <li data-en="Landscape screen wide enough to split">Màn hình ngang, đủ rộng để chia đôi</li>
+        <li data-en="Allows two apps open at the same time">Máy cho phép mở hai app cùng lúc</li>
+      </ul>
+    </div>
+    <ul>
+      <li><div><b>Carlinkit TBOX S2P</b><br><span data-en="Android 13, connects through the car's wired CarPlay">Android 13, nối qua CarPlay có dây</span></div><em class="ok" data-en="Testing">Đang thử</em></li>
+      <li><div><b data-en="Other Carlinkit and Ottocast boxes">Các box Carlinkit, Ottocast khác</b><br><span data-en="Android boxes that plug into the car's USB port">Android box cắm cổng USB của xe</span></div><em class="wait" data-en="Testing soon">Sắp thử</em></li>
+      <li><div><b data-en="Aftermarket Android head units">Màn hình Android lắp thêm</b><br><span data-en="Zestech, Gotech, Vietmap and similar">Zestech, Gotech, Vietmap và các dòng tương tự</span></div><em class="wait" data-en="Testing soon">Sắp thử</em></li>
+      <li><div><b>Android TV box, Android Auto</b><br><span data-en="The system does not allow free split screen">Hệ điều hành không cho chia đôi tự do</span></div><em class="wait" data-en="Not supported">Chưa hỗ trợ</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band price" id="gia">
+  <div class="wrap">
+    <h2 data-en="Free during the beta">Miễn phí trong giai đoạn thử nghiệm</h2>
+    <div class="plans">
+      <div class="plan pro">
+        <div class="amt" data-en="Free">Miễn phí</div>
+        <ul><li data-en="Unlimited app pairs">Không giới hạn cặp app</li><li data-en="One-tap open">Mở bằng một chạm</li><li data-en="Opens when the car starts">Tự mở khi nổ máy</li><li data-en="Home screen shortcuts and split ratio">Lối tắt màn hình chính và đổi tỉ lệ</li></ul>
+        <a class="btn pri" href="#dang-ky" data-en="Get the beta">Nhận bản dùng thử</a>
+      </div>
+      <div class="plan">
+        <h3 data-en="Help us test">Cùng chúng tôi thử nghiệm</h3>
+        <p data-en="Use the app on your own car box or head unit and tell us what works and what doesn't. Your feedback decides which devices we support next.">Dùng app trên box hoặc màn hình xe của bạn và cho chúng tôi biết chỗ nào chạy tốt, chỗ nào chưa. Góp ý của bạn quyết định dòng máy nào được hỗ trợ tiếp theo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="safe">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 4 L49 46 H3Z" fill="#ff6b1a" stroke-linejoin="round"/><rect x="23.5" y="18" width="5" height="15" rx="2.5" fill="#1a0d04"/><circle cx="26" cy="39" r="3" fill="#1a0d04"/></svg>
+      <div>
+        <h3 data-en="Safe driving comes first">Lái xe an toàn trước tiên</h3>
+        <p data-en="The video side is for passengers or for when the car is stopped. Drivers should only look at the map and follow local traffic laws. Set up your app pairs before you drive off.">Phần video dành cho hành khách hoặc khi xe đã dừng. Người lái chỉ nên nhìn bản đồ và tuân thủ luật giao thông. Hãy cài đặt cặp app trước khi lăn bánh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hoi-dap" style="padding-top:0">
+  <div class="wrap faq">
+    <h2 data-en="Frequently asked questions">Câu hỏi thường gặp</h2>
+    <div>
+      <details open><summary data-en="My box can already split the screen. Why do I need this?">Box của tôi đã chia đôi được rồi, cần app này làm gì?</summary><p data-en="The built-in mode makes you tap an icon, pick from running apps, and forgets everything when the car turns off. Car Split Screen remembers your pair and reopens it for you.">Chế độ có sẵn bắt bạn bấm biểu tượng, chọn app đang chạy, và quên hết khi tắt máy. Chia Đôi Màn Hình Xe nhớ cặp app và mở lại cho bạn.</p></details>
+      <details><summary data-en="Does it need root or system changes?">App có cần root hay can thiệp hệ thống không?</summary><p data-en="No root needed. On some devices the app may ask for Accessibility permission so it can open two apps side by side more reliably. It explains why before asking.">Không cần root. Trên một số máy, app có thể xin quyền Trợ năng để mở hai app cạnh nhau ổn định hơn. App sẽ giải thích rõ trước khi xin quyền.</p></details>
+      <details><summary data-en="Which apps does it work with?">App chạy với những ứng dụng nào?</summary><p data-en="Most apps that support Android's multi-window mode. On the Carlinkit TBOX S2P, Google Maps, Vietmap Live and YouTube all split correctly. A few apps block this mode, and the app tells you when that happens.">Phần lớn app hỗ trợ chế độ nhiều cửa sổ của Android. Trên Carlinkit TBOX S2P, Google Maps, Vietmap Live và YouTube đã chia đôi được. Một số app tự chặn chế độ này, app sẽ báo khi gặp.</p></details>
+      <details><summary data-en="Does it work inside CarPlay or Android Auto?">Có dùng được khi xe kết nối CarPlay hay Android Auto không?</summary><p data-en="The app runs on the Android box or Android head unit itself, not inside your phone's CarPlay or Android Auto.">App chạy trên chính Android box hoặc màn hình Android, không chạy trong CarPlay hay Android Auto của điện thoại.</p></details>
+      <details><summary data-en="When is the official release?">Khi nào có bản chính thức?</summary><p data-en="The app is being tested on real devices. Leave your details below and we will send you the beta when your device is supported.">App đang thử nghiệm trên thiết bị thật. Để lại thông tin bên dưới, chúng tôi sẽ gửi bản dùng thử khi máy của bạn được hỗ trợ.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band sign" id="dang-ky">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Get early access">Nhận bản dùng thử sớm</h2>
+      <p class="sub" data-en="Tell us which device you use. We will let you know when it is supported.">Cho chúng tôi biết bạn dùng máy nào. Chúng tôi sẽ báo khi máy của bạn dùng được.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <div><label for="name" data-en="Your name">Tên của bạn</label><input id="name" name="name" autocomplete="name" placeholder="Nguyễn Văn An" data-en-placeholder="Alex Smith"></div>
+        <div><label for="contact" data-en="Email or WhatsApp">Số điện thoại hoặc Zalo</label><input id="contact" name="contact" autocomplete="tel" placeholder="0912 345 678" data-en-placeholder="you@example.com"></div>
+      </div>
+      <div class="row">
+        <div><label for="device" data-en="Device">Thiết bị</label>
+          <select id="device" name="device">
+            <option value="" data-en="Choose a device">Chọn thiết bị</option>
+            <option>Carlinkit</option><option>Ottocast</option><option>Zestech</option><option>Gotech</option><option>Vietmap</option><option value="other" data-en="Other">Khác</option>
+          </select>
+        </div>
+        <div><label for="car" data-en="Car model">Dòng xe</label><input id="car" name="car" placeholder="Hyundai Creta 2023" data-en-placeholder="Toyota Corolla 2022"></div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div><button class="btn pri" type="submit" data-en="Sign up">Đăng ký</button></div>
+      <p class="demo" data-en="Sample page: this form is not connected to a server yet, so nothing is sent.">Trang mẫu: biểu mẫu chưa nối với máy chủ nên thông tin chưa được gửi đi.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="5" width="32" height="22" rx="4" fill="#fff"/><rect x="4" y="8" width="14" height="16" rx="2" fill="#0b4ea2"/><rect x="20" y="8" width="10" height="16" rx="2" fill="#ff6b1a"/></svg><span data-en="Car Split Screen">Chia Đôi Màn Hình Xe</span></a>
+    <span data-en="Split-screen app for Android car boxes and head units · Made in Vietnam">App chia đôi màn hình cho Android box và màn hình ô tô · Việt Nam</span>
+    <span data-en="Contact: via the sign-up form">Liên hệ: qua biểu mẫu đăng ký</span>
+  </div>
+</footer>
+
+<script>
+{
+  const pl=document.getElementById('pl'),pr=document.getElementById('pr'),dv=document.getElementById('div'),scr=document.getElementById('screen'),seg=document.getElementById('seg');
+  const set=r=>{r=Math.max(30,Math.min(70,r));pl.style.flex='0 0 calc('+r+'% - 6px)';pr.style.flex='1 1 0';
+    for(const b of seg.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Math.abs(+b.dataset.r-r)<3));dv.setAttribute('aria-valuenow',Math.round(r));};
+  set(50);
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.r);});
+  let drag=false;
+  dv.addEventListener('pointerdown',e=>{drag=true;dv.setPointerCapture(e.pointerId);pl.style.transition='none';});
+  dv.addEventListener('pointermove',e=>{if(!drag)return;const b=scr.getBoundingClientRect();set((e.clientX-b.left)/b.width*100);});
+  const end=()=>{drag=false;pl.style.transition='';};
+  dv.addEventListener('pointerup',end);dv.addEventListener('pointercancel',end);
+  dv.addEventListener('keydown',e=>{const cur=parseFloat(dv.getAttribute('aria-valuenow'))||50;if(e.key==='ArrowLeft'){set(cur-5);e.preventDefault();}if(e.key==='ArrowRight'){set(cur+5);e.preventDefault();}});
+
+  /* song ngữ: tiếng Việt nằm sẵn trong HTML, tiếng Anh trong data-en */
+  let lang='vi';
+  const T={vi:{title:'Chia Đôi Màn Hình Xe',name:'Vui lòng nhập tên.',contact:'Vui lòng nhập số điện thoại hoặc Zalo.',device:'Vui lòng chọn thiết bị.',ok:n=>'Cảm ơn '+n+'. Đây là trang mẫu nên thông tin chưa được gửi đi.'},
+           en:{title:'Car Split Screen',name:'Please enter your name.',contact:'Please enter an email or WhatsApp number.',device:'Please choose a device.',ok:n=>'Thanks, '+n+'. This is a sample page, so nothing was sent.'}};
+  const setLang=l=>{
+    lang=l;document.documentElement.lang=l;document.title=T[l].title;
+    for(const el of document.querySelectorAll('[data-en]')){if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.vi;}
+    for(const a of ['placeholder','aria-label']){const k='en'+a.replace(/(^|-)(\w)/g,(m,p,c)=>c.toUpperCase());
+      for(const el of document.querySelectorAll('[data-en-'+a+']')){const kv='vi'+k.slice(2);if(el.dataset[kv]===undefined)el.dataset[kv]=el.getAttribute(a);el.setAttribute(a,l==='en'?el.dataset[k]:el.dataset[kv]);}}
+    for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===l));
+    document.getElementById('msg').textContent='';
+    try{localStorage.setItem('lang',l);}catch(e){}
+  };
+  document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l);});
+  let start='vi';
+  try{start=localStorage.getItem('lang')||((navigator.language||'vi').toLowerCase().startsWith('vi')?'vi':'en');}catch(e){start=(navigator.language||'vi').toLowerCase().startsWith('vi')?'vi':'en';}
+  if(location.hash==='#en'||location.hash==='#vi')start=location.hash.slice(1);
+  if(start==='en')setLang('en');
+
+  const f=document.getElementById('f'),msg=document.getElementById('msg');
+  f.addEventListener('submit',e=>{e.preventDefault();
+    const el=f.elements,n=el.name.value.trim(),c=el.contact.value.trim(),d=el.device.value,t=T[lang];
+    const err=!n?t.name:c.length<6?t.contact:!d?t.device:'';
+    if(err){msg.className='msg bad';msg.textContent=err;return;}
+    msg.className='msg good';msg.textContent=t.ok(n);});
+}
+</script>
+</body>
+</html>
